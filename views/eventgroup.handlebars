@@ -275,7 +275,7 @@ window.groupData = {{{ json jsonData }}};
     $("#exportICS").click(function(){
       let eventGroupID = $(this).attr('data-event-id');
       $.get('/export/group/' + eventGroupID, function(response) {
-        downloadFile(response, eventGroupID + '.ics');
+        downloadFile(response, eventGroupID );
       })
     })
     $("#copyEventLink").click(function(){
@@ -312,7 +312,7 @@ window.groupData = {{{ json jsonData }}};
     })
 
     // From https://davidwalsh.name/javascript-download
-    function downloadFile(data, fileName, type="text/plain") {
+    function downloadFile(data, fileName, type="text/calendar") {
       // Create an invisible A element
       const a = document.createElement("a");
       a.style.display = "none";
